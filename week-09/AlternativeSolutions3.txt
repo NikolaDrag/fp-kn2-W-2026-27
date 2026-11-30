@@ -1,0 +1,86 @@
+--primesInRange :: Integer -> Integer -> [Integer], която конструира списък от простите числа в интервала [a,b]
+
+--sol1:
+isPrime:: Int ->Int -> Bool
+isPrime x y = if 1 < x < y then 
+    if (mod x y) == 0 then False
+    else isPrime (x + 1) y
+    else True
+
+
+primesInRange :: Integer -> Integer -> [Integer]
+primesInRange a b = if a > b then []
+else if isPrime a then a : primesInRange (a + 1) b
+else primesInRange (a+ 1) b
+
+--sol2
+
+isPrime :: Integer -> Integer -> Bool
+isPrime x y
+  | y < 2        = False
+  | x * x > y    = True
+  | mod y x == 0 = False
+  | otherwise    = isPrime (x + 1) y
+
+primesInRange :: Integer -> Integer -> [Integer]
+primesInRange a b
+  | a > b        = []
+  | isPrime 2 a  = a : primesInRange (a + 1) b
+  | otherwise    = primesInRange (a + 1) b
+
+
+--sol3
+
+primesInRange :: Integer -> Integer -> [Integer]
+primesInRange a b = [x | x <- [a..b], isPrime x]
+
+--sol4
+isPrime :: Integer -> Bool
+isPrime n
+  | n < 2     = False
+  | otherwise = helper 2
+  where
+    helper d
+      | d * d > n      = True
+      | n `mod` d == 0 = False
+      | otherwise      = helper (d + 1)
+
+primesInRange :: Integer -> Integer -> [Integer]
+primesInRange a b
+  | a > b     = []
+  | isPrime a = a : primesInRange (a + 1) b
+  | otherwise = primesInRange (a + 1) b
+
+--Problem 2:
+--wrong solution - remove map and put sumDivisors in the filter condition:
+sumDivisors :: Integer -> Integer
+sumDivisors x = if x <= 0 then 0 else helper x 0
+    where
+        helper n sum
+            | n == 0 = sum
+            | x `mod` n == 0 = helper (n-1) (sum + n)
+            | otherwise = helper (n-1) sum
+
+prodSumDiv :: [Integer] -> Integer -> Integer
+prodSumDiv xs k = foldl (*) 1 (filter (mod k == 0) (map sumDivisors xs))
+
+--Problem 3:
+--sol1
+isSorted :: [Int] -> Bool
+isSorted xs = and (zipWith (<=) xs (tail xs))
+
+--sol2
+prodSumDiv :: [Integer] -> Integer -> Integer
+prodSumDiv xs k = product [x | x <- xs, x > 0, sumDivisors x `mod` k == 0]
+
+--Problem 5 допълнение:
+mergeSort :: [Int] -> [Int]
+mergeSort []  = []
+mergeSort [x] = [x]
+mergeSort xs  = merge (mergeSort left) (mergeSort right)
+  where
+    (left, right) = splitAt (length xs `div` 2) xs
+
+--Problem 6
+insertionSort :: [Int] -> [Int]
+insertionSort xs = foldr insert [] xs --ако insert е с аргументи в реда Int -> [Int], при [Int]->Int ще е foldl, помислете/разучете защо
