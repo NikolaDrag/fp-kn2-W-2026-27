@@ -11,6 +11,7 @@ compiled/
 # Решенията са скрити. Отключените седмици са с !.
 week-*/solutions.rkt
 week-*/solutions.hs
+week-10/week10_alt_solutions.hs
 !week-01/solutions.rkt
 !week-02/solutions.rkt
 !week-03/solutions.rkt
@@ -20,7 +21,6 @@ week-*/solutions.hs
 !week-07/solutions.hs
 !week-08/solutions.hs
 !week-09/solutions.hs
-!week-10/solutions.hs
 
 
 # Haskell (за следващите седмици)
