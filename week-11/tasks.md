@@ -10,15 +10,13 @@ b) дефинира равенство на дървета.
 
 Примерно дърво:
 
-t1 :: BTree Int                                                    --     1                  (1,0)
-
-t1 = Node 1 (Node 2 (Node 5 Empty Empty)  --    / \                 /    \
-
-                                   Empty)                           --   2  3   =>   (2,1)  (3,1)
-
-                     (Node 3 (Node 7 Empty Empty)  --  /   / \            /      /  \
-
-                                   (Node 6 Empty Empty)) -- 5   7  6    (5,2)  (7,2)  (6,2)
+```haskell
+t1 :: BTree Int                           --       1                   (1,0)
+t1 = Node 1 (Node 2 (Node 5 Empty Empty)  --      / \                 /     \
+                    Empty)                --     2   3     =>      (2,1)   (3,1)
+            (Node 3 (Node 7 Empty Empty)  --    /   / \             /       / \
+                    (Node 6 Empty Empty)) --   5   7   6        (5,2)   (7,2) (6,2)
+```
 
 Задача 3. Да се дефинира функция mapTree :: (a -> b) -> BTree a -> BTree b, която прилага дадена функция f към всеки възел на дървото.
 
